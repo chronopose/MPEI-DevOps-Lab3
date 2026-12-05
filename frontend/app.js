@@ -33,7 +33,7 @@ function createCard(event) {
   card.querySelector(".age").textContent = `${event.age_rating}+`;
   card.querySelector(".artist").textContent = event.artist?.name ?? "";
   card.querySelector(".venue").textContent = event.venue?.name ?? "";
-  card.querySelector(".address").textContent = event.venue?.address ?? "";
+  card.querySelector(".address").textContent = event.venue?.formatted_address ?? "";
   card.querySelector(".event-price").textContent =
     event.price_rub === 0 ? "Бесплатно" : currencyFormat.format(event.price_rub);
   card.querySelector("details").hidden = !event.description;
