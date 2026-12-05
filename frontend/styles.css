@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #24201d;
+  background: #f7f3ec;
+  --dark: #231d1b;
+  --accent: #ff865f;
+  --muted: #685c53;
+  --line: #ded5c9;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff7ea;
+  background: var(--dark);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(55vw, 630px);
+  aspect-ratio: 1;
+  right: max(-140px, calc((100vw - 1300px) / 2));
+  top: 50%;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f8b297 0 2%, #a63824 2% 12%, #e57850 12% 20%, transparent 20%),
+    repeating-radial-gradient(circle, #332521 0 2px, #4a3129 2px 3px, #332521 3px 7px);
+}
+
+.hero-content { padding-block: 48px 56px; }
+.eyebrow {
+  margin: 0 0 24px;
+  color: #ffd1b9;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .75rem;
+  font-weight: 750;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 8.5vw, 6.2rem);
+  line-height: .96;
+  letter-spacing: -.075em;
+}
+h1 span { color: var(--accent); }
+.intro { margin: 24px 0 0; line-height: 1.5; }
+
+main { padding-block: 30px 60px; }
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(145px, .42fr)) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffcf6;
+}
+label { display: grid; gap: 7px; font-size: .85rem; font-weight: 700; }
+input, select, button { min-height: 44px; border-radius: 8px; font: inherit; }
+input, select {
+  width: 100%;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #b9aa9f;
+  color: var(--dark);
+  font-weight: 450;
+}
+button {
+  padding: 8px 20px;
+  color: #251b17;
+  background: var(--accent);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 750;
+}
+button:hover { background: #ff9a79; }
+.secondary { background: transparent; border-color: #b9aa9f; }
+.secondary:hover { background: #eee5da; }
+button:disabled { opacity: .48; cursor: default; }
+button:disabled:hover { background: transparent; }
+:focus-visible { outline: 2px solid #9a321b; outline-offset: 3px; }
+
+.results-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-block: 32px 16px;
+}
+h2 { margin: 0; font-size: 1.8rem; letter-spacing: -.045em; }
+#status, .address { margin: 0; color: var(--muted); font-size: .9rem; }
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.event {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffcf6;
+  overflow-wrap: anywhere;
+}
+.event-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+time { color: #8d321d; font-size: .84rem; font-weight: 750; }
+.age { font-size: .8rem; color: var(--muted); }
+h3 { margin: 12px 0 6px; font-size: 1.23rem; line-height: 1.24; }
+.artist, .venue { margin: 4px 0; }
+.artist { color: var(--muted); font-size: .9rem; }
+.artist:empty, .venue:empty, .address:empty { display: none; }
+.event-price { margin-block: 16px 8px; font-size: 1.3rem; font-weight: 800; }
+details { border-top: 1px solid var(--line); padding-top: 9px; font-size: .9rem; }
+summary { cursor: pointer; }
+.description { margin-bottom: 0; white-space: pre-wrap; line-height: 1.55; }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 24px; }
+
+@media (max-width: 760px) {
+  .event-grid, .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search { grid-column: 1 / -1; }
+  .filters button { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .shell { width: calc(100% - 32px); }
+  .hero-content { padding-block: 36px 40px; }
+  .hero::after { opacity: .5; width: 75vw; right: -40vw; }
+  .event-grid { grid-template-columns: minmax(0, 1fr); }
+}

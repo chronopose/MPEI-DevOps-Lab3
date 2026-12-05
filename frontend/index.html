@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог московских концертов с поиском и фильтром по цене билета.">
+  <title>Концерт по карману · Московская афиша</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-content">
+      <p class="eyebrow">Московская афиша</p>
+      <h1>Концерт<br>по карману<span>.</span></h1>
+      <p class="intro">Найдите концерт в Москве и выберите билет по бюджету.</p>
+    </div>
+  </header>
+
+  <main class="shell">
+    <form id="filters" class="filters" role="search" aria-label="Поиск концертов">
+      <label class="search">
+        Поиск
+        <input name="q" type="search" placeholder="Название или описание" maxlength="250">
+      </label>
+      <label>
+        Цена билета
+        <select name="price">
+          <option value="">Любая</option>
+          <option value="0">Бесплатно</option>
+          <option value="1000">До 1 000 ₽</option>
+          <option value="2000">До 2 000 ₽</option>
+          <option value="3500">До 3 500 ₽</option>
+        </select>
+      </label>
+      <label>
+        Порядок
+        <select name="sort">
+          <option value="starts_at">По дате</option>
+          <option value="price_rub">Сначала дешевле</option>
+        </select>
+      </label>
+      <button type="submit">Найти</button>
+    </form>
+
+    <noscript><p>Для загрузки концертов включите JavaScript.</p></noscript>
+
+    <section aria-labelledby="results-heading">
+      <div class="results-heading">
+        <h2 id="results-heading" tabindex="-1">Концерты</h2>
+        <p id="status" role="status"></p>
+        <button id="retry" class="secondary" type="button" hidden>Повторить запрос</button>
+      </div>
+      <ul id="events" class="event-grid"></ul>
+      <nav id="pagination" class="pagination" aria-label="Страницы каталога" hidden>
+        <button id="previous" class="secondary" type="button">Назад</button>
+        <span id="page-label"></span>
+        <button id="next" class="secondary" type="button">Далее</button>
+      </nav>
+    </section>
+  </main>
+
+  <template id="event-card">
+    <li class="event">
+      <article>
+        <div class="event-top">
+          <time></time>
+          <span class="age"></span>
+        </div>
+        <h3></h3>
+        <p class="artist"></p>
+        <p class="venue"></p>
+        <p class="address"></p>
+        <div class="event-price"></div>
+        <details>
+          <summary>О концерте</summary>
+          <p class="description"></p>
+        </details>
+      </article>
+    </li>
+  </template>
+</body>
+</html>
