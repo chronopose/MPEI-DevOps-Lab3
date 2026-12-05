@@ -3,81 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Каталог московских концертов с поиском и фильтром по цене билета.">
-  <title>Концерт по карману · Московская афиша</title>
+  <title>Заблаговременность бронирований</title>
   <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
   <header class="hero">
-    <div class="shell hero-content">
-      <p class="eyebrow">Московская афиша</p>
-      <h1>Концерт<br>по карману<span>.</span></h1>
-      <p class="intro">Найдите концерт в Москве и выберите билет по бюджету.</p>
+    <div class="shell">
+      <p class="eyebrow">Московские события · Вариант 44</p>
+      <h1>За сколько дней<br>бронируют билеты?</h1>
+      <p class="intro">Распределение бронирований по времени до начала события.</p>
     </div>
   </header>
 
   <main class="shell">
-    <form id="filters" class="filters" role="search" aria-label="Поиск концертов">
-      <label class="search">
-        Поиск
-        <input name="q" type="search" placeholder="Название или описание" maxlength="250">
-      </label>
+    <form class="filters" aria-label="Фильтры отчёта">
       <label>
-        Цена билета
-        <select name="price">
-          <option value="">Любая</option>
-          <option value="0">Бесплатно</option>
-          <option value="1000">До 1 000 ₽</option>
-          <option value="2000">До 2 000 ₽</option>
-          <option value="3500">До 3 500 ₽</option>
+        Событие
+        <select id="event-filter" disabled>
+          <option value="">Все события</option>
         </select>
       </label>
       <label>
-        Порядок
-        <select name="sort">
-          <option value="starts_at">По дате</option>
-          <option value="price_rub">Сначала дешевле</option>
+        Статус бронирования
+        <select id="status-filter" disabled>
+          <option value="">Все статусы</option>
+          <option value="confirmed">Подтверждённые</option>
+          <option value="cancelled">Отменённые</option>
         </select>
       </label>
-      <button type="submit">Найти</button>
     </form>
 
-    <noscript><p>Для загрузки концертов включите JavaScript.</p></noscript>
+    <noscript><p>Для расчёта отчёта включите JavaScript.</p></noscript>
+    <p id="status" role="status"></p>
+    <button id="retry" type="button" hidden>Повторить загрузку</button>
 
-    <section aria-labelledby="results-heading">
-      <div class="results-heading">
-        <h2 id="results-heading" tabindex="-1">Концерты</h2>
-        <p id="status" role="status"></p>
-        <button id="retry" class="secondary" type="button" hidden>Повторить запрос</button>
+    <section id="report" aria-labelledby="report-title" hidden>
+      <dl class="summary">
+        <div><dt>Бронирований в отчёте</dt><dd id="total"></dd></div>
+        <div><dt>Медиана, суток</dt><dd id="median"></dd></div>
+        <div><dt>Исключено записей</dt><dd id="excluded"></dd></div>
+      </dl>
+
+      <div class="chart">
+        <h2 id="report-title">Распределение по интервалам</h2>
+        <p id="chart-help">Доля считается от всех бронирований в выбранной выборке, вошедших в отчёт.</p>
+        <table aria-describedby="chart-help">
+          <thead>
+            <tr>
+              <th scope="col">До начала</th>
+              <th scope="col">Доля</th>
+              <th scope="col">Брони</th>
+            </tr>
+          </thead>
+          <tbody id="bins"></tbody>
+        </table>
       </div>
-      <ul id="events" class="event-grid"></ul>
-      <nav id="pagination" class="pagination" aria-label="Страницы каталога" hidden>
-        <button id="previous" class="secondary" type="button">Назад</button>
-        <span id="page-label"></span>
-        <button id="next" class="secondary" type="button">Далее</button>
-      </nav>
+
+      <details class="method">
+        <summary>Как считается отчёт</summary>
+        <p>Из времени начала события вычитается время бронирования. Каждые 24 часа считаются одними сутками. Например, 2 суток 18 часов попадают в интервал «1–2 суток».</p>
+        <p>Каждая запись даёт одно бронирование. Записи после начала события и записи без пары дат исключаются. Медиана считается по времени до начала с учётом дробной части суток.</p>
+      </details>
     </section>
   </main>
 
-  <template id="event-card">
-    <li class="event">
-      <article>
-        <div class="event-top">
-          <time></time>
-          <span class="age"></span>
-        </div>
-        <h3></h3>
-        <p class="artist"></p>
-        <p class="venue"></p>
-        <p class="address"></p>
-        <div class="event-price"></div>
-        <details>
-          <summary>О концерте</summary>
-          <p class="description"></p>
-        </details>
-      </article>
-    </li>
+  <template id="bin-row">
+    <tr>
+      <th scope="row"></th>
+      <td class="share">
+        <div class="track" aria-hidden="true"><div class="bar"></div></div>
+        <span class="percent"></span>
+      </td>
+      <td class="count"></td>
+    </tr>
   </template>
 </body>
 </html>
